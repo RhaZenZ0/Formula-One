@@ -6,6 +6,11 @@ import androidx.core.content.edit
 import com.rhazenz0.f1info.data.jolpica.JolpicaClient
 import com.rhazenz0.f1info.data.net.Http
 import com.rhazenz0.f1info.data.timing.ArchiveClient
+import com.rhazenz0.f1info.data.wec.AlKamelClient
+import com.rhazenz0.f1info.data.wec.WecEvent
+import com.rhazenz0.f1info.data.wec.WecSeason
+import com.rhazenz0.f1info.data.wec.WecSession
+import com.rhazenz0.f1info.data.wec.WecSessionData
 import com.rhazenz0.f1info.data.timing.CircuitClient
 import com.rhazenz0.f1info.data.timing.LiveTimingClient
 import com.rhazenz0.f1info.data.timing.LoadedSession
@@ -63,6 +68,51 @@ object AppGraph {
         val loaded = archive.loadSession(ref, onProgress)
         sessionLock.withLock { sessions[ref.path] = loaded }
         return loaded
+    }
+
+    // ---- FIA WEC (Al Kamel timing results) ----
+
+    val alKamel = AlKamelClient()
+    private val wecLock = Mutex()
+    private var wecSeasons: Pair<Long, List<WecSeason>>? = null
+    private val wecEvents = HashMap<String, Pair<Long, List<WecEvent>>>()
+    private val wecData = object : LinkedHashMap<String, WecSessionData>(2, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, WecSessionData>?) = size > 2
+    }
+
+    suspend fun wecSeasons(force: Boolean = false): List<WecSeason> = wecLock.withLock {
+        val cached = wecSeasons
+        if (!force && cached != null && System.currentTimeMillis() - cached.first < 60 * 60 * 1000) return cached.second
+        val list = alKamel.seasons()
+        wecSeasons = System.currentTimeMillis() to list
+        list
+    }
+
+    suspend fun wecEvents(season: WecSeason, force: Boolean = false): List<WecEvent> {
+        val current = wecSeasons().firstOrNull()?.id == season.id
+        wecLock.withLock {
+            val cached = wecEvents[season.id]
+            val maxAge = if (current) 10 * 60 * 1000L else 24 * 60 * 60 * 1000L
+            if (!force && cached != null && System.currentTimeMillis() - cached.first < maxAge) return cached.second
+        }
+        val list = alKamel.events(season, current)
+        wecLock.withLock { wecEvents[season.id] = System.currentTimeMillis() to list }
+        return list
+    }
+
+    /** Finds a session by its id ("season|event|series|name"), loading that season if needed. */
+    suspend fun wecSession(id: String): WecSession? {
+        val seasonName = id.substringBefore('|')
+        val season = wecSeasons().firstOrNull { it.name == seasonName } ?: return null
+        return wecEvents(season).flatMap { it.sessions }.firstOrNull { it.id == id }
+    }
+
+    suspend fun wecLoad(session: WecSession, force: Boolean = false): WecSessionData {
+        if (!force) wecLock.withLock { wecData[session.id] }?.let { return it }
+        val currentSeason = wecSeasons().firstOrNull()?.name == session.seasonName
+        val data = alKamel.load(session, immutable = !currentSeason)
+        wecLock.withLock { wecData[session.id] = data }
+        return data
     }
 
     private val telemetryLock = Mutex()

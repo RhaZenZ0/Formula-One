@@ -36,7 +36,8 @@ import com.rhazenz0.f1info.ui.home.HomeScreen
 import com.rhazenz0.f1info.ui.live.LiveScreen
 import com.rhazenz0.f1info.ui.schedule.RaceDetailScreen
 import com.rhazenz0.f1info.ui.schedule.ScheduleScreen
-import com.rhazenz0.f1info.ui.session.SessionBrowserScreen
+import com.rhazenz0.f1info.ui.wec.SessionsHome
+import com.rhazenz0.f1info.ui.wec.WecSessionScreen
 import com.rhazenz0.f1info.ui.session.SessionDetailScreen
 import com.rhazenz0.f1info.ui.settings.SettingsScreen
 import com.rhazenz0.f1info.ui.standings.StandingsScreen
@@ -55,6 +56,7 @@ private val tabs = listOf(
 object Routes {
     fun race(season: Int, round: Int) = "race/$season/$round"
     fun session(ref: SessionRef) = "session/${ref.year}?path=${Uri.encode(ref.path)}"
+    fun wec(id: String) = "wec?id=${Uri.encode(id)}"
     const val SETTINGS = "settings"
 }
 
@@ -105,7 +107,16 @@ fun F1InfoNavHost() {
             }
             composable("standings") { StandingsScreen() }
             composable("sessions") {
-                SessionBrowserScreen(onOpenSession = { nav.navigate(Routes.session(it)) })
+                SessionsHome(
+                    onOpenF1Session = { nav.navigate(Routes.session(it)) },
+                    onOpenWecSession = { nav.navigate(Routes.wec(it.id)) },
+                )
+            }
+            composable(
+                "wec?id={id}",
+                arguments = listOf(navArgument("id") { type = NavType.StringType; defaultValue = "" }),
+            ) { entry ->
+                WecSessionScreen(id = entry.arguments?.getString("id").orEmpty(), onBack = { nav.popBackStack() })
             }
             composable(
                 "session/{year}?path={path}",
@@ -141,7 +152,7 @@ private fun LaunchUpdateDialog() {
     val r = release ?: return
     AlertDialog(
         onDismissRequest = UpdateManager::clearLaunchPrompt,
-        title = { Text("Update to F1 Info ${r.version}?") },
+        title = { Text("Update to Pit Wall ${r.version}?") },
         text = {
             Text(
                 "You have ${UpdateManager.currentVersion}. " +

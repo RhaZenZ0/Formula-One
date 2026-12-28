@@ -55,7 +55,7 @@ fun UpdateCard(
     var expanded by rememberSaveable { mutableStateOf(false) }
 
     SectionCard("Update available", modifier) {
-        Text("F1 Info ${release.version}", style = MaterialTheme.typography.titleLarge)
+        Text("Pit Wall ${release.version}", style = MaterialTheme.typography.titleLarge)
         Text(
             "You have $currentVersion${if (release.apkSize > 0) " · download ${formatSize(release.apkSize)}" else ""}",
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -84,7 +84,7 @@ fun UpdateCard(
             is UpdateState.Installing -> Column {
                 LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
                 Text(
-                    "Confirm the install in the Android prompt. If Android asks, allow F1 Info to install apps, then come back.",
+                    "Confirm the install in the Android prompt. If Android asks, allow Pit Wall to install apps, then come back.",
                     style = MaterialTheme.typography.bodySmall,
                 )
                 TextButton(onClick = { onUpdate(release) }) { Text("Show the install prompt again") }

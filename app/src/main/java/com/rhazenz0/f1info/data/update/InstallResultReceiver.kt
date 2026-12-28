@@ -27,7 +27,7 @@ class InstallResultReceiver : BroadcastReceiver() {
             else -> UpdateManager.onInstallFailed(
                 when (status) {
                     PackageInstaller.STATUS_FAILURE_CONFLICT, PackageInstaller.STATUS_FAILURE_INCOMPATIBLE ->
-                        "This update is signed with a different key than the installed app. Uninstall F1 Info, then install the new version from the Releases page."
+                        "This update is signed with a different key than the installed app. Uninstall Pit Wall, then install the new version from the Releases page."
                     PackageInstaller.STATUS_FAILURE_STORAGE -> "Not enough storage space to install the update."
                     PackageInstaller.STATUS_FAILURE_BLOCKED -> "Installing was blocked by the device."
                     else -> intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE) ?: "The update could not be installed."
