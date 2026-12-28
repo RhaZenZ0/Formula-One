@@ -31,6 +31,32 @@ Rendered from real data of the 2026 Singapore Grand Prix.
 | --- | --- | --- | --- | --- |
 | ![Track replay](docs/screenshots/01b_track.png) | ![Positions](docs/screenshots/01_positions.png) | ![Lap times](docs/screenshots/02_laps.png) | ![Telemetry](docs/screenshots/03_telemetry.png) | ![Pit stops](docs/screenshots/04_pits.png) |
 
+## FIA WEC and Le Mans
+
+The Sessions tab has a **WEC · Le Mans** switch. It lists every FIA World Endurance
+Championship season since 2011, with each event's sessions and support races, using the
+results published by Al Kamel Systems, the championship's official timekeeper.
+
+Each WEC session has:
+
+- **Results**: the classification overall or by class (Hypercar, LMP2, LMGT3 and earlier
+  classes), with drivers, car, laps, gaps and fastest laps.
+- **Track**: a replay of the whole session with every car placed between the official timing
+  loops, a time slider, 1× to 300× playback and the time of day. Circuits that also host
+  Formula 1 use their real outline; Le Mans and Fuji are shown as a ring.
+- **Lap times**: every lap of every car with sectors, top speed, driver, pit stops and flags.
+- **Race progress**: class positions hour by hour, counted the way the official standings are.
+- **Drivers & pits**: driver stints, time at the wheel, and every pit stop with its duration.
+- **Weather**: track and air temperature, humidity, wind and rain through the session.
+
+| WEC results | WEC race replay |
+| --- | --- |
+| ![WEC results](docs/screenshots/wec_results.png) | ![WEC replay](docs/screenshots/wec_track.png) |
+
+WEC data covers finished sessions. Al Kamel does not publish its live timing openly.
+Checked against the official hourly standings of the 2026 Le Mans 24 Hours, the replay has the
+same top three at hours 6, 12 and 18, and 8 to 10 of the top ten in the same place.
+
 ## Features
 
 | Area | What you get |
@@ -120,6 +146,7 @@ with the same key.
 app/src/main/java/com/rhazenz0/f1info/
   data/timing/   F1 live timing: archive reader, live connection, patch merging, laps, telemetry
   data/jolpica/  Calendar, results and standings client
+  data/wec/      FIA WEC results from Al Kamel Systems: parsing and race replay
   data/net/      HTTP client, caching and rate limiting
   ui/            Compose screens (home, schedule, standings, sessions, live, settings)
 ```

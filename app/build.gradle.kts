@@ -14,8 +14,8 @@ android {
         minSdk = 26
         targetSdk = 36
         // CI passes these from the release tag; local builds use the defaults.
-        versionCode = (findProperty("versionCode") as String?)?.toIntOrNull() ?: 3
-        versionName = (findProperty("versionName") as String?) ?: "1.2.0"
+        versionCode = (findProperty("versionCode") as String?)?.toIntOrNull() ?: 4
+        versionName = (findProperty("versionName") as String?) ?: "1.3.0"
     }
 
     signingConfigs {

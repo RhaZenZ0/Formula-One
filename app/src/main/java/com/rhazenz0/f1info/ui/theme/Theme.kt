@@ -57,6 +57,20 @@ object F1Colors {
         else -> TextSecondary
     }
 
+    /** Class colours as used in endurance racing graphics. */
+    fun wecClass(name: String?): Color {
+        val n = name?.uppercase().orEmpty()
+        return when {
+            "HYPERCAR" in n || n == "LMH" || "LMP1" in n -> Color(0xFFE10600)
+            "LMP2" in n -> Color(0xFF2F6FE0)
+            "LMP3" in n -> Color(0xFF8E44AD)
+            "GTE" in n && "PRO" in n -> Color(0xFF2BB673)
+            "GT3" in n || "GTE" in n || "AM" in n -> Color(0xFFF28C28)
+            "INNOVATIVE" in n -> Color(0xFF9CA3AF)
+            else -> Color(0xFF9CA3AF)
+        }
+    }
+
     fun trackStatus(code: String?): Color = when (code) {
         "1" -> Green
         "2" -> Yellow

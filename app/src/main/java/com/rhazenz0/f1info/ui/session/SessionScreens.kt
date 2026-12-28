@@ -83,7 +83,11 @@ class SessionBrowserViewModel : ViewModel() {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SessionBrowserScreen(onOpenSession: (SessionRef) -> Unit, vm: SessionBrowserViewModel = viewModel()) {
+fun SessionBrowserScreen(
+    onOpenSession: (SessionRef) -> Unit,
+    header: @Composable () -> Unit = {},
+    vm: SessionBrowserViewModel = viewModel(),
+) {
     val state by vm.state.collectAsStateWithLifecycle()
     val year by vm.year.collectAsStateWithLifecycle()
     Column(Modifier.fillMaxSize()) {
@@ -95,6 +99,7 @@ fun SessionBrowserScreen(onOpenSession: (SessionRef) -> Unit, vm: SessionBrowser
             },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
         )
+        header()
         LoadableContent(state, onRetry = { vm.load(true) }) { meetings ->
             val now = Instant.now()
             val started = meetings.filter { m -> m.sessions.any { it.start?.isBefore(now) == true } }.reversed()
