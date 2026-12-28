@@ -66,10 +66,10 @@ jobs:
           TAG: ${{ steps.version.outputs.tag }}
           VERSION: ${{ steps.version.outputs.version }}
         run: |
-          APK="F1-Info-$VERSION.apk"
+          APK="Pit-Wall-$VERSION.apk"
           cp app/build/outputs/apk/release/app-release.apk "$APK"
           if gh release view "$TAG" > /dev/null 2>&1; then
             gh release upload "$TAG" "$APK" --clobber
           else
-            gh release create "$TAG" "$APK" --target "$GITHUB_SHA" --title "F1 Info $VERSION" --generate-notes
+            gh release create "$TAG" "$APK" --target "$GITHUB_SHA" --title "Pit Wall $VERSION" --generate-notes
           fi

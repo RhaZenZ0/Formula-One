@@ -26,7 +26,7 @@ class UpdateInstaller(context: Context) {
     suspend fun download(release: AppRelease, onProgress: (Float) -> Unit): File = withContext(Dispatchers.IO) {
         dir.mkdirs()
         dir.listFiles()?.forEach { it.delete() } // keep only one update around
-        val target = File(dir, "F1-Info-${release.version}.apk")
+        val target = File(dir, "Pit-Wall-${release.version}.apk")
         val request = Request.Builder().url(release.apkUrl).build()
         Http.client.newCall(request).await().use { response ->
             if (!response.isSuccessful) throw IOException("Download failed (${response.code}).")

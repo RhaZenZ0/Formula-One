@@ -1,6 +1,6 @@
-# F1 Info
+# Pit Wall
 
-An Android app for Formula 1 fans, written in Kotlin with Jetpack Compose.
+An Android app for Formula 1 and endurance racing fans (formerly F1 Info), written in Kotlin with Jetpack Compose.
 
 It reads Formula 1's own live timing service directly, so there is no third-party timing API
 (such as OpenF1) in between. The calendar, results and standings come from the community-run
@@ -8,7 +8,7 @@ It reads Formula 1's own live timing service directly, so there is no third-part
 
 ## Install
 
-Download the newest `F1-Info-x.y.z.apk` from the
+Download the newest `Pit-Wall-x.y.z.apk` from the
 [Releases page](https://github.com/RhaZenZ0/-Formula-One/releases) on your Android phone and
 open it. Android asks you to allow installing apps from your browser the first time.
 
@@ -153,5 +153,5 @@ app/src/main/java/com/rhazenz0/f1info/
 
 ## Disclaimer
 
-F1 Info is an unofficial fan project and is not associated with the Formula 1 companies.
+Pit Wall is an unofficial fan project and is not associated with the Formula 1 companies or the FIA World Endurance Championship.
 F1, FORMULA ONE and related marks are trademarks of Formula One Licensing B.V.

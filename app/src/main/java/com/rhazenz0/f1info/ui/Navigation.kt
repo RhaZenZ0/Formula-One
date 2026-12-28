@@ -152,7 +152,7 @@ private fun LaunchUpdateDialog() {
     val r = release ?: return
     AlertDialog(
         onDismissRequest = UpdateManager::clearLaunchPrompt,
-        title = { Text("Update to F1 Info ${r.version}?") },
+        title = { Text("Update to Pit Wall ${r.version}?") },
         text = {
             Text(
                 "You have ${UpdateManager.currentVersion}. " +

@@ -101,7 +101,7 @@ fun SettingsScreen(onBack: () -> Unit) {
                 )
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    "F1 Info is an unofficial fan app and is not associated with Formula 1 companies. " +
+                    "Pit Wall is an unofficial fan app and is not associated with the Formula 1 companies or the FIA World Endurance Championship. " +
                         "F1, FORMULA ONE and related marks are trademarks of Formula One Licensing B.V.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -118,7 +118,7 @@ private fun AppUpdatesSection() {
     var autoInstall by remember { mutableStateOf(UpdateManager.autoInstall) }
     val uri = LocalUriHandler.current
     SectionCard("App updates") {
-        Text("F1 Info ${UpdateManager.currentVersion}", fontWeight = FontWeight.Bold)
+        Text("Pit Wall ${UpdateManager.currentVersion}", fontWeight = FontWeight.Bold)
         Text(
             when (val s = state) {
                 UpdateState.Checking -> "Checking GitHub Releases…"

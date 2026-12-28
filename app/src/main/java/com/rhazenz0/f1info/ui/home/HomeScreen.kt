@@ -101,7 +101,7 @@ fun HomeScreen(
     val dismissed by UpdateManager.dismissedVersion.collectAsStateWithLifecycle()
     Column(Modifier.fillMaxSize()) {
         TopAppBar(
-            title = { Text("F1 Info", fontWeight = FontWeight.Black) },
+            title = { Text("Pit Wall", fontWeight = FontWeight.Black) },
             actions = {
                 IconButton(onClick = vm::load) { Icon(Icons.Filled.Refresh, "Refresh") }
                 IconButton(onClick = onOpenSettings) { Icon(Icons.Filled.Settings, "Settings") }
